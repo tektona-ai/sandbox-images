@@ -22,7 +22,7 @@ desktop-x11/           X11 desktop layer (extends sandbox-base)
 
 `desktop-x11` builds on top of `sandbox-base` via the `BASE_IMAGE` build arg.
 
-The AI CLI tools (`@anthropic-ai/claude-code`, `@openai/codex`, `opencode-ai`) are installed globally and unpinned — each build picks up their latest stable release.
+The AI CLI tools `@anthropic-ai/claude-code` and `@openai/codex` are installed globally and unpinned — each build picks up their latest stable release. OpenCode is a pinned 2.x binary from its GitHub releases (`OPENCODE_VERSION` and `OPENCODE_SHA256` in `sandbox-base/Dockerfile`): the npm package `opencode-ai` is the 1.x line, which the Tektona agent runtime does not support.
 
 ## The session user
 

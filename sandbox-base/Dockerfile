@@ -199,13 +199,25 @@ RUN curl -fsSL -o /tmp/node.tar.xz \
 # CVE-2026-48815; npm 11 bundles sigstore 4.x.
 RUN npm install -g npm@11
 
-# AI coding CLIs (claude-code, codex, opencode) — installed globally so npm
-# owns the /usr/local/bin symlinks. Unpinned: each build picks up the latest
-# stable release, which is what users expect.
+# AI coding CLIs (claude-code, codex) — installed globally so npm owns the
+# /usr/local/bin symlinks. Unpinned: each build picks up the latest stable
+# release, which is what users expect.
 RUN npm install -g \
     @anthropic-ai/claude-code \
-    @openai/codex \
-    opencode-ai
+    @openai/codex
+
+# OpenCode 2.x ships only as GitHub release binaries; the npm package
+# opencode-ai is the 1.x line, which has no /api/info and the Tektona agent
+# runtime refuses it. Pinned binary with integrity check.
+ARG OPENCODE_VERSION=2.5.1
+ARG OPENCODE_SHA256=44fb9fb3de611c98ea42a1f5b5fc016952044f69afafd392b86f867b64291def
+RUN curl -fsSL -o /tmp/opencode.tar.gz \
+    "https://github.com/anomalyco/opencode/releases/download/v${OPENCODE_VERSION}/opencode-linux-x64.tar.gz" && \
+    echo "${OPENCODE_SHA256}  /tmp/opencode.tar.gz" | sha256sum -c - && \
+    tar -xzf /tmp/opencode.tar.gz -C /tmp opencode && \
+    install -m 755 /tmp/opencode /usr/local/bin/opencode && \
+    rm /tmp/opencode.tar.gz /tmp/opencode && \
+    opencode --version
 
 # yq (pinned binary with integrity check)
 ARG YQ_VERSION=4.54.3
