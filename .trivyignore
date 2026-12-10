@@ -5,3 +5,30 @@ CVE-2026-111943  # crypto/x509: man-in-the-middle via untrusted intermediates
 CVE-2026-78667   # net/http: denial of service via Range headers
 CVE-2026-78669   # net/http: denial of service via HTTP/2 frames
 CVE-2026-97031   # crypto/tls: denial of service via ECH extensions
+
+# usr/local/lib/node_modules/npm/node_modules/tar is node-tar 7.5.22, bundled
+# with npm. The fix is tar 8.0.0, and no npm release bundles it yet: npm 10,
+# 11 and 12 all depend on tar ^7.5.22. Only npm itself loads this copy.
+# Remove these lines when the scan no longer reports the tar of npm.
+CVE-2026-140118
+CVE-2026-140119
+CVE-2026-140229
+CVE-2026-140230
+CVE-2026-140231
+CVE-2026-140234
+CVE-2026-140235
+CVE-2026-140236
+CVE-2026-140238
+CVE-2026-140239
+CVE-2026-140240
+CVE-2026-140241
+CVE-2026-140242
+CVE-2026-140244
+CVE-2026-140245
+CVE-2026-140246
+CVE-2026-140247
+CVE-2026-140248
+CVE-2026-140249
+CVE-2026-140250
+CVE-2026-140251
+CVE-2026-140252
